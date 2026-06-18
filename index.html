@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Проверьте статус вашего дела. Узнайте, на каком этапе находится возврат ваших средств.">
+  <meta name="robots" content="index, follow">
+  <title>Статус дела — Проверка возврата средств</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <a href="#main" class="skip">Перейти к содержимому</a>
+
+  <header class="hdr" role="banner">
+    <div class="hdr-top">
+      <span>Система контроля возврата средств</span>
+      <span>Обновлено: 18.06.2026</span>
+    </div>
+    <div class="hdr-main">
+      <div class="logo">
+        <div class="logo-icon" aria-hidden="true">📋</div>
+        <span>Статус Дела</span>
+      </div>
+      <nav class="hdr-nav" aria-label="Навигация">
+        <a href="admin/index.html">Админка</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="hero">
+      <h1>Проверьте статус вашего дела</h1>
+      <p>Введите номер дела, ФИО или номер телефона, чтобы узнать текущий этап возврата ваших средств</p>
+    </section>
+
+    <section class="search-wrap" aria-label="Поиск дела">
+      <div class="search-box">
+        <div class="search-tabs" role="tablist">
+          <button class="search-tab active" role="tab" data-tab="case" aria-selected="true">Номер дела</button>
+          <button class="search-tab" role="tab" data-tab="name" aria-selected="false">ФИО</button>
+          <button class="search-tab" role="tab" data-tab="phone" aria-selected="false">Телефон</button>
+        </div>
+        <form id="search-form" role="search">
+          <div class="search-row">
+            <input type="text" id="search-input" class="search-input"
+                   placeholder="MK-2601-00001"
+                   autocomplete="off" autofocus
+                   aria-label="Введите данные для поиска">
+            <button type="submit" class="search-btn">Проверить</button>
+          </div>
+        </form>
+        <p class="search-hint">Например: MK-2601-00001, Айдаров Нурлан, +77001234567</p>
+      </div>
+    </section>
+
+    <section id="result-wrap" class="result-wrap" aria-live="polite"></section>
+
+    <section class="stats" aria-label="Статистика">
+      <div class="stat"><div class="stat-val" id="s-total">1 352</div><div class="stat-lbl">Дел в работе</div></div>
+      <div class="stat"><div class="stat-val">847</div><div class="stat-lbl">Средства возвращены</div></div>
+      <div class="stat"><div class="stat-val">98%</div><div class="stat-lbl">Успешных возвратов</div></div>
+      <div class="stat"><div class="stat-val">12,8 млрд ₸</div><div class="stat-lbl">Возвращено всего</div></div>
+    </section>
+
+  </main>
+
+  <footer class="ftr" role="contentinfo">
+    <div class="ftr-inner">
+      <div>
+        <h4>О системе</h4>
+        <p>Система контроля возврата средств. Отслеживайте статус вашего дела в реальном времени.</p>
+      </div>
+      <div>
+        <h4>Контакты</h4>
+        <p>📞 +7 (775) 419-49-17<br>💬 Telegram: @smakarov_law<br>✉️ finmanager063@gmail.com</p>
+      </div>
+      <div>
+        <h4>Горячие линии</h4>
+        <p>📞 1434 — АРРФР<br>📞 102 — Полиция<br>📞 116 — Телефон доверия</p>
+      </div>
+    </div>
+    <div class="ftr-bottom">
+      <p>© 2026 Система контроля возврата средств · Конфиденциальность гарантирована</p>
+    </div>
+  </footer>
+
+  <script>
+  // Tab switching
+  document.querySelectorAll('.search-tab').forEach(tab=>{
+    tab.addEventListener('click',function(){
+      document.querySelectorAll('.search-tab').forEach(t=>{t.classList.remove('active');t.setAttribute('aria-selected','false')});
+      this.classList.add('active');this.setAttribute('aria-selected','true');
+      const input=document.getElementById('search-input');
+      const placeholders={case:'MK-2601-00001',name:'Имя Фамилия',phone:'+77001234567'};
+      input.placeholder=placeholders[this.dataset.tab]||'';
+      input.focus();
+    });
+  });
+  </script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
